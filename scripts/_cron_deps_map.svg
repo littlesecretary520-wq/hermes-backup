@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2600" font-family="monospace" background="#ffffff">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/>
+</marker>
+<marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1600" height="70" rx="6" fill="#1e293b" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="800.0" y="36" font-size="18" fill="#f8fafc" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">📊 台股排程系統 — 生產者與消費者全景地圖</text>
+<text x="800.0" y="58" font-size="11" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" >Hermes Cron Jobs  ×  Scripts  ×  Data Files</text>
+<rect x="20" y="85" width="1560" height="36" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="30" y="99" font-size="10" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">圖例：</text>
+<rect x="100" y="90" width="12" height="12" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1" fill-opacity="1.0"/>
+<text x="116" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >日排程 Cron</text>
+<rect x="242" y="90" width="12" height="12" rx="3" fill="#d1fae5" stroke="#047857" stroke-width="1" fill-opacity="1.0"/>
+<text x="258" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >成長機制</text>
+<rect x="384" y="90" width="12" height="12" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1" fill-opacity="1.0"/>
+<text x="400" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >系統/備份</text>
+<rect x="526" y="90" width="12" height="12" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1" fill-opacity="1.0"/>
+<text x="542" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >Agent/Skills</text>
+<rect x="668" y="90" width="12" height="12" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1" fill-opacity="1.0"/>
+<text x="684" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >Standalone</text>
+<rect x="810" y="90" width="12" height="12" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="826" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >報告</text>
+<rect x="952" y="90" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="968" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >市場數據</text>
+<rect x="1094" y="90" width="12" height="12" rx="3" fill="#cffafe" stroke="#0e7490" stroke-width="1" fill-opacity="1.0"/>
+<text x="1110" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >名單</text>
+<rect x="1236" y="90" width="12" height="12" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1" fill-opacity="1.0"/>
+<text x="1252" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >產業數據</text>
+<rect x="1378" y="90" width="12" height="12" rx="3" fill="#ffe4e6" stroke="#be123c" stroke-width="1" fill-opacity="1.0"/>
+<text x="1394" y="97" font-size="9" fill="#334155" text-anchor="start" dominant-baseline="middle" font-family="monospace" >技術指標</text>
+<rect x="20" y="130" width="280" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="160.0" y="148" font-size="11" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">⏰ CRON JOBS</text>
+<rect x="320" y="130" width="460" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="550.0" y="148" font-size="11" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">🐍 SCRIPTS / PIPELINES</text>
+<rect x="820" y="130" width="260" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="148" font-size="11" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">💾 DATA / REPORTS</text>
+<rect x="20" y="175" width="280" height="32" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="191.0" r="4" fill="#ef4444"/>
+<text x="40" y="187.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股晨報整合管線（08:00）</text>
+<text x="40" y="199.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 8 * * 1-5</text>
+<text x="294" y="185" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >run_0800_pipeline.py</text>
+<rect x="20" y="212" width="280" height="32" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="228.0" r="4" fill="#22c55e"/>
+<text x="40" y="224.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股盤前推薦（08:30）</text>
+<text x="40" y="236.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >30 8 * * 1-5</text>
+<rect x="20" y="249" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="265.0" r="4" fill="#22c55e"/>
+<text x="40" y="261.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股17:00分析管線</text>
+<text x="40" y="273.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 17 * * 1-5</text>
+<text x="294" y="259" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >run_1700_analysis_pipeline.p</text>
+<rect x="20" y="286" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="302.0" r="4" fill="#22c55e"/>
+<text x="40" y="298.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股大戶動向（08:15）</text>
+<text x="40" y="310.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >15 8 * * 1-5</text>
+<rect x="20" y="323" width="280" height="32" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="339.0" r="4" fill="#22c55e"/>
+<text x="40" y="335.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股推薦個股深度分析（09:00）</text>
+<text x="40" y="347.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 9 * * 1-5</text>
+<text x="294" y="333" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >analyze_recommended_stocks.p</text>
+<rect x="20" y="360" width="280" height="32" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="376.0" r="4" fill="#22c55e"/>
+<text x="40" y="372.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">記錄每日推薦（成長機制）</text>
+<text x="40" y="384.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 9 * * 1-5</text>
+<text x="294" y="370" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >record_recommendations.py</text>
+<rect x="20" y="397" width="280" height="32" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="413.0" r="4" fill="#22c55e"/>
+<text x="40" y="409.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">評估30天前推薦績效（成長機制）</text>
+<text x="40" y="421.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 21 * * *</text>
+<text x="294" y="407" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >evaluate_recommendations.py</text>
+<rect x="20" y="434" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="450.0" r="4" fill="#22c55e"/>
+<text x="40" y="446.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">主要貨幣匯率下午報（14:30）</text>
+<text x="40" y="458.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >30 14 * * 1-5</text>
+<text x="294" y="444" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >forex_report.py</text>
+<rect x="20" y="471" width="280" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="487.0" r="4" fill="#22c55e"/>
+<text x="40" y="483.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">每週備份（週日22:00）</text>
+<text x="40" y="495.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 22 * * 0</text>
+<text x="294" y="481" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >full_backup.py</text>
+<rect x="20" y="508" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="524.0" r="4" fill="#22c55e"/>
+<text x="40" y="520.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">FinMind三大法人下載（21:00）</text>
+<text x="40" y="532.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 21 * * 1-5</text>
+<text x="294" y="518" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_institutional.py</text>
+<rect x="20" y="545" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="561.0" r="4" fill="#22c55e"/>
+<text x="40" y="557.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">WatchList每月重測（月底）</text>
+<text x="40" y="569.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 18 25-31 * *</text>
+<text x="294" y="555" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >monthly_watchlist_rebalance.</text>
+<rect x="20" y="582" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="598.0" r="4" fill="#22c55e"/>
+<text x="40" y="594.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">月底產業權重校準</text>
+<text x="40" y="606.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 17 25-31 * *</text>
+<text x="294" y="592" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >recalibrate_industry_weights</text>
+<rect x="20" y="619" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="635.0" r="4" fill="#22c55e"/>
+<text x="40" y="631.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">每日邮件检查（09:00）</text>
+<text x="40" y="643.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 9 * * 1-5</text>
+<text x="294" y="629" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >daily_email_check.py</text>
+<rect x="20" y="656" width="280" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="672.0" r="4" fill="#22c55e"/>
+<text x="40" y="668.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">GitHub Issues 追蹤</text>
+<text x="40" y="680.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >every 720m</text>
+<rect x="20" y="693" width="280" height="32" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="709.0" r="4" fill="#22c55e"/>
+<text x="40" y="705.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">美股重點新聞（20:00）</text>
+<text x="40" y="717.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 20 * * 1-5</text>
+<rect x="20" y="730" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="746.0" r="4" fill="#94a3b8"/>
+<text x="40" y="742.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">下載台灣假日表</text>
+<text x="40" y="754.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 9 1 7 *</text>
+<text x="294" y="740" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_tw_holidays.py --re</text>
+<rect x="20" y="767" width="280" height="32" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="783.0" r="4" fill="#22c55e"/>
+<text x="40" y="779.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股晨報新聞掃描（08:00）</text>
+<text x="40" y="791.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 8 * * 1-5</text>
+<rect x="20" y="767" width="280" height="32" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="160.0" y="783.0" font-size="9" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" >⏸ PAUSED</text>
+<rect x="20" y="804" width="280" height="32" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="820.0" r="4" fill="#22c55e"/>
+<text x="40" y="816.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">台股盤前LINE（08:30）</text>
+<text x="40" y="828.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >30 8 * * 1-5</text>
+<rect x="20" y="804" width="280" height="32" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="160.0" y="820.0" font-size="9" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" >⏸ PAUSED</text>
+<rect x="20" y="841" width="280" height="32" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" fill-opacity="1.0"/>
+<circle cx="32" cy="857.0" r="4" fill="#22c55e"/>
+<text x="40" y="853.0" font-size="9" fill="#1e293b" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">Morning Report（公司）</text>
+<text x="40" y="865.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >0 7 * * 1-5</text>
+<text x="294" y="851" font-size="7.5" fill="#94a3b8" text-anchor="end" dominant-baseline="middle" font-family="monospace" >morning_report.py</text>
+<rect x="20" y="841" width="280" height="32" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="160.0" y="857.0" font-size="9" fill="#94a3b8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" >⏸ PAUSED</text>
+<rect x="320" y="175" width="460" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1" fill-opacity="1.0"/>
+<text x="550.0" y="190" font-size="10" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">🌅 晨報管線 run_0800_pipeline.py</text>
+<rect x="320" y="205" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="217.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >① 下載 TWSE 日成交</text>
+<text x="774" y="209" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_twse_tdcc.py</text>
+<rect x="320" y="232" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="244.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >② 下載 FinMind 法人</text>
+<text x="774" y="236" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_institutional.py</text>
+<rect x="320" y="259" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="271.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >③ 下載融資融券</text>
+<text x="774" y="263" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_margin.py</text>
+<rect x="320" y="286" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="298.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >④ 大戶與法人流向</text>
+<text x="774" y="290" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >twse_whale_analysis.py</text>
+<rect x="320" y="313" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="325.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑤ 選股推薦（Growth）</text>
+<text x="774" y="317" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >stock_picker.py</text>
+<rect x="320" y="340" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="352.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑥ 供應鏈異動掃描</text>
+<text x="774" y="344" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >supply_chain_scanner.py</text>
+<rect x="320" y="367" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="379.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑦ 技術面+法人面篩選</text>
+<text x="774" y="371" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >daily_scan_analyze.py</text>
+<rect x="320" y="394" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="406.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑧ 成交量穩定股</text>
+<text x="774" y="398" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >vol_stable_scan.py</text>
+<rect x="320" y="421" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="433.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑨ EPS 成長股</text>
+<text x="774" y="425" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >twse_eps_screener.py</text>
+<rect x="320" y="448" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="460.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑩ 價值型股票</text>
+<text x="774" y="452" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >twse_value_screener.py</text>
+<rect x="320" y="475" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="487.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑪ 漲停後分析</text>
+<text x="774" y="479" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >limit_up_aftermath.py</text>
+<rect x="320" y="502" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="514.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑫ 建構技術指標歷史</text>
+<text x="774" y="506" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >build_indicator_history.py</text>
+<rect x="320" y="529" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="541.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑬ 建構產業資金流向</text>
+<text x="774" y="533" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >build_industry_signals.py</text>
+<rect x="320" y="556" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="568.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑭ 產業資金流向分析</text>
+<text x="774" y="560" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >industry_flow_analysis.py</text>
+<rect x="320" y="583" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="595.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑮ 整合技術+產業指標</text>
+<text x="774" y="587" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >compute_daily_composite.py</text>
+<rect x="320" y="610" width="460" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="622.0" font-size="9" fill="#1e40af" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑯ 發送大戶報告</text>
+<text x="774" y="614" font-size="7.5" fill="#64748b" text-anchor="end" dominant-baseline="middle" font-family="monospace" >send_whale_telegram.py</text>
+<rect x="320" y="643" width="460" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="550.0" y="658" font-size="10" fill="#b45309" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">🌆 17:00管線 run_1700_analysis_pipeline.py</text>
+<rect x="320" y="673" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="684.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >① 下載 TWSE 日成交（收盤）</text>
+<text x="774" y="677" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_twse_tdcc.py</text>
+<rect x="320" y="698" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="709.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >② 下載 FinMind 法人（收盤）</text>
+<text x="774" y="702" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_institutional.py</text>
+<rect x="320" y="723" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="734.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >③ 大戶與法人流向（收盤）</text>
+<text x="774" y="727" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >twse_whale_analysis.py</text>
+<rect x="320" y="748" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="759.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >④ 漲停後分析（收盤）</text>
+<text x="774" y="752" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >limit_up_aftermath.py</text>
+<rect x="320" y="773" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="784.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑤ 產業輪動回測</text>
+<text x="774" y="777" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >enhanced_backtest.py</text>
+<rect x="320" y="798" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="809.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑥ 體制感知回測</text>
+<text x="774" y="802" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >regime_aware_backtest.py</text>
+<rect x="320" y="823" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="834.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑦ 更新技術指標歷史</text>
+<text x="774" y="827" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >build_indicator_history.py</text>
+<rect x="320" y="848" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="859.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑧ 更新產業信號</text>
+<text x="774" y="852" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >build_industry_signals.py</text>
+<rect x="320" y="873" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="884.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑨ 產業資金流向分析</text>
+<text x="774" y="877" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >industry_flow_analysis.py</text>
+<rect x="320" y="898" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="909.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑩ 整合日 Composite</text>
+<text x="774" y="902" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >compute_daily_composite.py</text>
+<rect x="320" y="923" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="934.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑪ 回測指標分析</text>
+<text x="774" y="927" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >backtest_indicators.py</text>
+<rect x="320" y="948" width="460" height="22" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="959.0" font-size="9" fill="#92400e" text-anchor="start" dominant-baseline="middle" font-family="monospace" >⑫ 彙總 17:00 報告</text>
+<text x="774" y="952" font-size="7.5" fill="#92400e" text-anchor="end" dominant-baseline="middle" font-family="monospace" >assemble_1700_report.py</text>
+<rect x="320" y="981" width="460" height="24" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1" fill-opacity="1.0"/>
+<text x="550.0" y="996" font-size="10" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">🔧 Standalone Scripts</text>
+<rect x="320" y="1011" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1022.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >外匯匯率報告（14:30）</text>
+<text x="774" y="1015" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >forex_report.py</text>
+<rect x="320" y="1036" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1047.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >系統完整備份（週日22:00）</text>
+<text x="774" y="1040" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >full_backup.py</text>
+<rect x="320" y="1061" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1072.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >FinMind三大法人下載（21:00）</text>
+<text x="774" y="1065" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_institutional.py</text>
+<rect x="320" y="1086" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1097.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >WatchList月重測（月底）</text>
+<text x="774" y="1090" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >monthly_watchlist_rebalance.py</text>
+<rect x="320" y="1111" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1122.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >月底產業權重校準</text>
+<text x="774" y="1115" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >recalibrate_industry_weights.py</text>
+<rect x="320" y="1136" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1147.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >每日邮件检查（09:00）</text>
+<text x="774" y="1140" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >daily_email_check.py</text>
+<rect x="320" y="1161" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1172.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >下載台灣假日表</text>
+<text x="774" y="1165" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >download_tw_holidays.py</text>
+<rect x="320" y="1186" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1197.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >發送大戶報告 Telegram</text>
+<text x="774" y="1190" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >send_whale_telegram.py</text>
+<rect x="320" y="1211" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1222.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >大戶流向分析（Standalone）</text>
+<text x="774" y="1215" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >twse_whale_analysis.py</text>
+<rect x="320" y="1236" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1247.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >選股推薦（Growth機制）</text>
+<text x="774" y="1240" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >stock_picker.py</text>
+<rect x="320" y="1261" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1272.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >個股深度分析（Growth）</text>
+<text x="774" y="1265" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >analyze_recommended_stocks.py</text>
+<rect x="320" y="1286" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1297.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >記錄每日推薦（Growth）</text>
+<text x="774" y="1290" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >record_recommendations.py</text>
+<rect x="320" y="1311" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1322.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >評估30天推薦績效（Growth）</text>
+<text x="774" y="1315" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >evaluate_recommendations.py</text>
+<rect x="320" y="1336" width="460" height="22" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" fill-opacity="1.0"/>
+<text x="328" y="1347.0" font-size="9" fill="#5b21b6" text-anchor="start" dominant-baseline="middle" font-family="monospace" >GitHub Issues 追蹤</text>
+<text x="774" y="1340" font-size="7.5" fill="#7c3aed" text-anchor="end" dominant-baseline="middle" font-family="monospace" >check_github_issues.py</text>
+<rect x="820" y="175" width="260" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="188" font-size="10" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">📦 市場數據</text>
+<rect x="820" y="201" width="260" height="34" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="213.0" font-size="9" fill="#475569" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TWSE_MI_INDEX_*.csv</text>
+<text x="828" y="226.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(TWSE個股日成交)</text>
+<rect x="820" y="239" width="260" height="34" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="251.0" font-size="9" fill="#475569" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TDCC_OD_1-5_*.csv</text>
+<text x="828" y="264.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(TDCC持股分級)</text>
+<rect x="820" y="277" width="260" height="34" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="289.0" font-size="9" fill="#475569" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TDCC_Prev/</text>
+<text x="828" y="302.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(TDCC上週備份)</text>
+<rect x="820" y="315" width="260" height="34" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="327.0" font-size="9" fill="#475569" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">Margin/*.json</text>
+<text x="828" y="340.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(融資融券)</text>
+<rect x="820" y="353" width="260" height="34" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="365.0" font-size="9" fill="#475569" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">FinMind_Inst/</text>
+<text x="828" y="378.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(三大法人日報告)</text>
+<rect x="820" y="397" width="260" height="22" rx="4" fill="#cffafe" stroke="#0e7490" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="410" font-size="10" fill="#0e7490" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">📋 名單</text>
+<rect x="820" y="423" width="260" height="34" rx="4" fill="#ecfeff" stroke="#0e7490" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="435.0" font-size="9" fill="#0e7490" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">StockList.csv</text>
+<text x="828" y="448.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(股票白名單)</text>
+<rect x="820" y="461" width="260" height="34" rx="4" fill="#ecfeff" stroke="#0e7490" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="473.0" font-size="9" fill="#0e7490" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">WatchList.csv</text>
+<text x="828" y="486.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(自選股名單)</text>
+<rect x="820" y="505" width="260" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="518" font-size="10" fill="#6d28d9" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">🏭 產業數據</text>
+<rect x="820" y="531" width="260" height="34" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="543.0" font-size="9" fill="#6d28d9" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">StockIndustry.json</text>
+<text x="828" y="556.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(產業分類)</text>
+<rect x="820" y="569" width="260" height="34" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="581.0" font-size="9" fill="#6d28d9" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">industry_signals.json</text>
+<text x="828" y="594.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(產業信號時序)</text>
+<rect x="820" y="613" width="260" height="22" rx="4" fill="#ffe4e6" stroke="#be123c" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="626" font-size="10" fill="#be123c" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">📊 技術指標</text>
+<rect x="820" y="639" width="260" height="34" rx="4" fill="#fff1f2" stroke="#be123c" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="651.0" font-size="9" fill="#be123c" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">inst_full_history.json</text>
+<text x="828" y="664.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(法人歷史快取)</text>
+<rect x="820" y="677" width="260" height="34" rx="4" fill="#fff1f2" stroke="#be123c" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="689.0" font-size="9" fill="#be123c" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">indicators_history.csv</text>
+<text x="828" y="702.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(技術指標歷史)</text>
+<rect x="820" y="721" width="260" height="22" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="950.0" y="734" font-size="10" fill="#b45309" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="700">📝 報告</text>
+<rect x="820" y="747" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="759.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">WhaleReport_*.txt</text>
+<text x="828" y="772.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(大戶報告)</text>
+<rect x="820" y="785" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="797.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">indicators_*.csv</text>
+<text x="828" y="810.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(大戶分析結果)</text>
+<rect x="820" y="823" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="835.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">stock_picker_recommend.json</text>
+<text x="828" y="848.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(推薦結果)</text>
+<rect x="820" y="861" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="873.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">reports/whale.txt</text>
+<text x="828" y="886.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(彙總whale文字)</text>
+<rect x="820" y="899" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="911.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">PREMARKET_FOR_LLM.txt</text>
+<text x="828" y="924.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(盤前摘要)</text>
+<rect x="820" y="937" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="949.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">supply_chain_alerts.json</text>
+<text x="828" y="962.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(供應鏈異動)</text>
+<rect x="820" y="975" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="987.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">industry_flow_*.txt</text>
+<text x="828" y="1000.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(產業流向報告)</text>
+<rect x="820" y="1013" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1025.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">recommendations_log.jsonl</text>
+<text x="828" y="1038.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(推薦日誌)</text>
+<rect x="820" y="1051" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1063.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">VOL_STABLE_ALERT.csv</text>
+<text x="828" y="1076.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(穩定量警示)</text>
+<rect x="820" y="1089" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1101.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TWSE_EPS_Ranking.csv</text>
+<text x="828" y="1114.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(EPS排名)</text>
+<rect x="820" y="1127" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1139.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TWSE_Value_Stocks.csv</text>
+<text x="828" y="1152.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(價值股排名)</text>
+<rect x="820" y="1165" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1177.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TWSE_LimitUp_Pattern.csv</text>
+<text x="828" y="1190.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(漲停型態)</text>
+<rect x="820" y="1203" width="260" height="34" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" fill-opacity="1.0"/>
+<text x="828" y="1215.0" font-size="9" fill="#b45309" text-anchor="start" dominant-baseline="middle" font-family="monospace" font-weight="700">TWSE_LimitUp_Pattern_Report.txt</text>
+<text x="828" y="1228.0" font-size="8" fill="#64748b" text-anchor="start" dominant-baseline="middle" font-family="monospace" >(漲停報告)</text>
+<path d="M300,339.0 C360,339.0 260,1272.0 320,1272.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,376.0 C360,376.0 260,1297.0 320,1297.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,413.0 C360,413.0 260,1322.0 320,1322.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,450.0 C360,450.0 260,1022.0 320,1022.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,487.0 C360,487.0 260,1047.0 320,1047.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,524.0 C360,524.0 260,1072.0 320,1072.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,561.0 C360,561.0 260,1097.0 320,1097.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,598.0 C360,598.0 260,1122.0 320,1122.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M300,635.0 C360,635.0 260,1147.0 320,1147.0" stroke="#6366f1" stroke-width="1.5" fill="none" strokedasharray="5,3" marker-end="url(#arr2)"/>
+<path d="M780,684.0 C820,684.0 800,244.0 820,244.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,684.0 C820,684.0 800,282.0 820,282.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,684.0 C820,684.0 800,320.0 820,320.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1072.0 C820,1072.0 800,396.0 820,396.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,271.0 C820,271.0 800,358.0 820,358.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1222.0 C820,1222.0 800,790.0 820,790.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1222.0 C820,1222.0 800,828.0 820,828.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1247.0 C820,1247.0 800,866.0 820,866.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,352.0 C820,352.0 800,980.0 820,980.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,834.0 C820,834.0 800,720.0 820,720.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,834.0 C820,834.0 800,682.0 820,682.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,859.0 C820,859.0 800,682.0 820,682.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,859.0 C820,859.0 800,612.0 820,612.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,884.0 C820,884.0 800,612.0 820,612.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,884.0 C820,884.0 800,1018.0 820,1018.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,909.0 C820,909.0 800,720.0 820,720.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1197.0 C820,1197.0 800,790.0 820,790.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,406.0 C820,406.0 800,1094.0 820,1094.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,433.0 C820,433.0 800,1132.0 820,1132.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,460.0 C820,460.0 800,1170.0 820,1170.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,759.0 C820,759.0 800,1208.0 820,1208.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,759.0 C820,759.0 800,1246.0 820,1246.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,784.0 C820,784.0 800,720.0 820,720.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,784.0 C820,784.0 800,682.0 820,682.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,809.0 C820,809.0 800,682.0 820,682.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,809.0 C820,809.0 800,612.0 820,612.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,934.0 C820,934.0 800,720.0 820,720.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,959.0 C820,959.0 800,904.0 820,904.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<path d="M780,1297.0 C820,1297.0 800,1056.0 820,1056.0" stroke="#10b981" stroke-width="1.2" fill="none" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+<rect x="0" y="2560" width="1600" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" fill-opacity="1.0"/>
+<text x="20" y="2582" font-size="9" fill="#94a3b8" text-anchor="start" dominant-baseline="middle" font-family="monospace" >Generated: _generate_svg.py  •  Hermes Scripts  •  Stock Analysis System</text>
+</svg>

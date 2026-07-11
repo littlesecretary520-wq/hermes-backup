@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股排程系統全景地圖 v5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f172a;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px}
+.header{text-align:center;margin-bottom:8px}
+.header h1{color:#f8fafc;font-size:20px;font-family:Arial;font-weight:700}
+.header p{color:#64748b;font-size:12px;font-family:Arial;margin-top:4px}
+.wrap{background:#0f172a;border-radius:10px;overflow:auto;max-height:96vh;width:100%;
+       box-shadow:0 4px 24px rgba(0,0,0,0.5)}
+.wrap svg{display:block;width:100%;height:auto;max-height:96vh}
+.footer{color:#475569;font-size:10px;font-family:Arial;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📊 台股排程系統全景地圖（v5 流程圖版）</h1>
+  <p>Cron Jobs × Scripts × Data Files × 自循環成長機制</p>
+</div>
+<div class="wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1500" font-family="Arial" background="#0f172a">
+<defs>
+<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+</marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="1500.0" rx="5" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="0.0" y="0.0" width="1800.0" height="90.0" rx="0" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<text x="900.0" y="22.0" text-anchor="middle" dominant-baseline="middle" font-size="20" fill="#f1f5f9" font-family="Arial" font-weight="700">台股排程系統  ×  生產者 → 消費者  Flow Map</text>
+<text x="900.0" y="52.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#64748b" font-family="Arial">Hermes Cron Jobs  |  Scripts  |  Data Files  ×  自循環成長機制</text>
+<text x="900.0" y="72.0" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#64748b" font-family="Arial">17 Cron Jobs  •  31 Scripts  •  20+ Data Stores</text>
+<rect x="16.0" y="90.0" width="1768.0" height="28.0" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<rect x="30.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#1d3a5f" stroke="#3b82f6" stroke-width="1"/>
+<text x="46.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">日排程</text>
+<rect x="226.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#1a3a2a" stroke="#22c55e" stroke-width="1"/>
+<text x="242.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">成長</text>
+<rect x="422.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#2a1a3a" stroke="#a855f7" stroke-width="1"/>
+<text x="438.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">系統</text>
+<rect x="618.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1"/>
+<text x="634.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">Agent</text>
+<rect x="814.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#3a2a1a" stroke="#f97316" stroke-width="1"/>
+<text x="830.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">Standalone</text>
+<rect x="1010.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#2a2a3a" stroke="#64748b" stroke-width="1"/>
+<text x="1026.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">市場</text>
+<rect x="1206.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#1a2a3a" stroke="#0ea5e9" stroke-width="1"/>
+<text x="1222.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">名單</text>
+<rect x="1402.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#2a1a3a" stroke="#8b5cf6" stroke-width="1"/>
+<text x="1418.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">產業</text>
+<rect x="1598.0" y="97.0" width="11.0" height="11.0" rx="3" fill="#3a3a1a" stroke="#f59e0b" stroke-width="1"/>
+<text x="1614.0" y="104.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">報告</text>
+<rect x="16.0" y="118.0" width="1768.0" height="28.0" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<text x="126.0" y="132.0" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#60a5fa" font-family="Arial" font-weight="700">⏰ CRON 觸發器</text>
+<text x="736.0" y="132.0" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#64748b" font-family="Arial" font-weight="700">🌅 晨報 08:00  ←→  🌆 17:00 管線</text>
+<text x="1228.0" y="132.0" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#94a3b8" font-family="Arial" font-weight="700">💾 DATA STORES</text>
+<line x1="236.0" y1="118.0" x2="236.0" y2="1460.0" stroke="#334155" stroke-width="1"  marker-end="url(#arr)"/>
+<line x1="1220.0" y1="118.0" x2="1220.0" y2="1460.0" stroke="#334155" stroke-width="1"  marker-end="url(#arr)"/>
+<rect x="24.0" y="146.0" width="100.0" height="34.0" rx="4" fill="#1d3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="74.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#60a5fa" font-family="Arial">⏰08:00</text>
+<text x="74.0" y="171.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#60a5fa" font-family="Arial" font-weight="700">晨報整合管線</text>
+<circle cx="34" cy="154" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="185.0" width="100.0" height="34.0" rx="4" fill="#1d3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="74.0" y="197.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#60a5fa" font-family="Arial">⏰08:00</text>
+<text x="74.0" y="210.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#60a5fa" font-family="Arial" font-weight="700">晨報新聞掃描</text>
+<circle cx="34" cy="193" r="3.5" fill="#94a3b8"/>
+<rect x="24.0" y="224.0" width="100.0" height="34.0" rx="4" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="74.0" y="236.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#2dd4bf" font-family="Arial">⏰08:15</text>
+<text x="74.0" y="249.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#2dd4bf" font-family="Arial" font-weight="700">台股大戶動向</text>
+<circle cx="34" cy="232" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="263.0" width="100.0" height="34.0" rx="4" fill="#3a2a1a" stroke="#f97316" stroke-width="1.5"/>
+<text x="74.0" y="275.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#fb923c" font-family="Arial">⏰08:30</text>
+<text x="74.0" y="288.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial" font-weight="700">台股盤前LINE</text>
+<circle cx="34" cy="271" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="302.0" width="100.0" height="34.0" rx="4" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="74.0" y="314.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#2dd4bf" font-family="Arial">⏰08:30</text>
+<text x="74.0" y="327.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#2dd4bf" font-family="Arial" font-weight="700">台股盤前推薦</text>
+<circle cx="34" cy="310" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="341.0" width="100.0" height="34.0" rx="4" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="74.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#4ade80" font-family="Arial">⏰09:00</text>
+<text x="74.0" y="366.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#4ade80" font-family="Arial" font-weight="700">推薦個股分析</text>
+<circle cx="34" cy="349" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="380.0" width="100.0" height="34.0" rx="4" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="74.0" y="392.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#4ade80" font-family="Arial">⏰09:00</text>
+<text x="74.0" y="405.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#4ade80" font-family="Arial" font-weight="700">記錄每日推薦</text>
+<circle cx="34" cy="388" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="419.0" width="100.0" height="34.0" rx="4" fill="#2a1a3a" stroke="#a855f7" stroke-width="1.5"/>
+<text x="74.0" y="431.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#c084fc" font-family="Arial">⏰09:00</text>
+<text x="74.0" y="444.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#c084fc" font-family="Arial" font-weight="700">每日邮件检查</text>
+<circle cx="34" cy="427" r="3.5" fill="#22c55e"/>
+<rect x="24.0" y="458.0" width="100.0" height="34.0" rx="4" fill="#3a2a1a" stroke="#f97316" stroke-width="1.5"/>
+<text x="74.0" y="470.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#fb923c" font-family="Arial">🟡14:30</text>
+<text x="74.0" y="483.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial" font-weight="700">主要貨幣匯率</text>
+<circle cx="34" cy="466" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="146.0" width="100.0" height="34.0" rx="4" fill="#1d3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="178.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#60a5fa" font-family="Arial">🌆17:00</text>
+<text x="178.0" y="171.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#60a5fa" font-family="Arial" font-weight="700">台股17:00分析</text>
+<circle cx="138" cy="154" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="185.0" width="100.0" height="34.0" rx="4" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="178.0" y="197.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#94a3b8" font-family="Arial">🌙21:00</text>
+<text x="178.0" y="210.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial" font-weight="700">FinMind法人下載</text>
+<circle cx="138" cy="193" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="224.0" width="100.0" height="34.0" rx="4" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="178.0" y="236.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#4ade80" font-family="Arial">📅每月</text>
+<text x="178.0" y="249.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#4ade80" font-family="Arial" font-weight="700">WatchList月重測</text>
+<circle cx="138" cy="232" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="263.0" width="100.0" height="34.0" rx="4" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="178.0" y="275.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#4ade80" font-family="Arial">📅每月</text>
+<text x="178.0" y="288.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#4ade80" font-family="Arial" font-weight="700">月底產業權重</text>
+<circle cx="138" cy="271" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="302.0" width="100.0" height="34.0" rx="4" fill="#2a1a3a" stroke="#a855f7" stroke-width="1.5"/>
+<text x="178.0" y="314.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#c084fc" font-family="Arial">📅週日</text>
+<text x="178.0" y="327.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#c084fc" font-family="Arial" font-weight="700">每週完整備份</text>
+<circle cx="138" cy="310" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="341.0" width="100.0" height="34.0" rx="4" fill="#2a1a3a" stroke="#a855f7" stroke-width="1.5"/>
+<text x="178.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#c084fc" font-family="Arial">🔄720m</text>
+<text x="178.0" y="366.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#c084fc" font-family="Arial" font-weight="700">GitHub Issue</text>
+<circle cx="138" cy="349" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="380.0" width="100.0" height="34.0" rx="4" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="178.0" y="392.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#2dd4bf" font-family="Arial">🌙20:00</text>
+<text x="178.0" y="405.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#2dd4bf" font-family="Arial" font-weight="700">美股重點新聞</text>
+<circle cx="138" cy="388" r="3.5" fill="#22c55e"/>
+<rect x="128.0" y="419.0" width="100.0" height="34.0" rx="4" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="178.0" y="431.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#94a3b8" font-family="Arial">📅每年</text>
+<text x="178.0" y="444.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial" font-weight="700">下載台灣假日表</text>
+<circle cx="138" cy="427" r="3.5" fill="#22c55e"/>
+<line x1="126.0" y1="526.0" x2="126.0" y2="490.0" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<rect x="260.0" y="500.0" width="454.0" height="50.0" rx="5" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="278.0" y="516.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#94a3b8" font-family="Arial">①</text>
+<text x="300.0" y="517.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">download_twse_tdcc.py</text>
+<text x="300.0" y="531.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">TWSE 日成交 + TDCC</text>
+<line x1="487.0" y1="550.0" x2="487.0" y2="556.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="556.0" width="454.0" height="50.0" rx="5" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="278.0" y="572.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#94a3b8" font-family="Arial">②</text>
+<text x="300.0" y="573.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">download_institutional.py</text>
+<text x="300.0" y="587.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">FinMind 法人日報告</text>
+<line x1="487.0" y1="606.0" x2="487.0" y2="612.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="612.0" width="454.0" height="50.0" rx="5" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="278.0" y="628.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#94a3b8" font-family="Arial">③</text>
+<text x="300.0" y="629.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">download_margin.py</text>
+<text x="300.0" y="643.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">融資融券（49檔）</text>
+<line x1="487.0" y1="662.0" x2="487.0" y2="668.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="668.0" width="454.0" height="50.0" rx="5" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="278.0" y="684.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2dd4bf" font-family="Arial">④</text>
+<text x="300.0" y="685.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#2dd4bf" font-family="Arial" font-weight="700">twse_whale_analysis.py</text>
+<text x="300.0" y="699.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">大戶 + 法人流向</text>
+<line x1="487.0" y1="718.0" x2="487.0" y2="724.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="724.0" width="454.0" height="50.0" rx="5" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="278.0" y="740.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#4ade80" font-family="Arial">⑤</text>
+<text x="300.0" y="741.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#4ade80" font-family="Arial" font-weight="700">stock_picker.py</text>
+<text x="300.0" y="755.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">Growth 選股</text>
+<line x1="487.0" y1="774.0" x2="487.0" y2="780.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="780.0" width="454.0" height="50.0" rx="5" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="278.0" y="796.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#4ade80" font-family="Arial">⑥</text>
+<text x="300.0" y="797.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#4ade80" font-family="Arial" font-weight="700">supply_chain_scanner.py</text>
+<text x="300.0" y="811.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">供應鏈異動偵測</text>
+<line x1="487.0" y1="830.0" x2="487.0" y2="836.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="260.0" y="836.0" width="454.0" height="50.0" rx="5" fill="#2a1a3a" stroke="#a855f7" stroke-width="1.5"/>
+<text x="278.0" y="852.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#c084fc" font-family="Arial">⑦</text>
+<text x="300.0" y="853.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#c084fc" font-family="Arial" font-weight="700">enhanced_backtest.py</text>
+<text x="300.0" y="867.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">產業輪動回測</text>
+<rect x="754.0" y="500.0" width="454.0" height="50.0" rx="5" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="772.0" y="516.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#94a3b8" font-family="Arial">①</text>
+<text x="794.0" y="517.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">download_twse_tdcc.py</text>
+<text x="794.0" y="531.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">TWSE 日成交（收盤）</text>
+<line x1="981.0" y1="550.0" x2="981.0" y2="556.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="556.0" width="454.0" height="50.0" rx="5" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="772.0" y="572.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#94a3b8" font-family="Arial">②</text>
+<text x="794.0" y="573.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">download_institutional.py</text>
+<text x="794.0" y="587.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">FinMind 法人（收盤）</text>
+<line x1="981.0" y1="606.0" x2="981.0" y2="612.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="612.0" width="454.0" height="50.0" rx="5" fill="#1a3a3a" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="772.0" y="628.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#2dd4bf" font-family="Arial">③</text>
+<text x="794.0" y="629.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#2dd4bf" font-family="Arial" font-weight="700">twse_whale_analysis.py</text>
+<text x="794.0" y="643.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">大戶 + 法人流向</text>
+<line x1="981.0" y1="662.0" x2="981.0" y2="668.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="668.0" width="454.0" height="50.0" rx="5" fill="#2a1a3a" stroke="#a855f7" stroke-width="1.5"/>
+<text x="772.0" y="684.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#c084fc" font-family="Arial">④</text>
+<text x="794.0" y="685.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#c084fc" font-family="Arial" font-weight="700">regime_aware_backtest.py</text>
+<text x="794.0" y="699.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">體制感知回測</text>
+<line x1="981.0" y1="718.0" x2="981.0" y2="724.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="724.0" width="454.0" height="50.0" rx="5" fill="#2a1a3a" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="772.0" y="740.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#a78bfa" font-family="Arial">⑤</text>
+<text x="794.0" y="741.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#a78bfa" font-family="Arial" font-weight="700">build_industry_signals.py</text>
+<text x="794.0" y="755.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">產業信號更新</text>
+<line x1="981.0" y1="774.0" x2="981.0" y2="780.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="780.0" width="454.0" height="50.0" rx="5" fill="#2a1a3a" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="772.0" y="796.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#a78bfa" font-family="Arial">⑥</text>
+<text x="794.0" y="797.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#a78bfa" font-family="Arial" font-weight="700">compute_daily_composite.py</text>
+<text x="794.0" y="811.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">Composite 指標</text>
+<line x1="981.0" y1="830.0" x2="981.0" y2="836.0" stroke="#94a3b8" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="754.0" y="836.0" width="454.0" height="50.0" rx="5" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="772.0" y="852.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#4ade80" font-family="Arial">⑦</text>
+<text x="794.0" y="853.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#4ade80" font-family="Arial" font-weight="700">twse_eps_screener.py</text>
+<text x="794.0" y="867.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">EPS 價值篩選</text>
+<line x1="728.0" y1="500.0" x2="728.0" y2="1202.0" stroke="#334155" stroke-width="1"  marker-end="url(#arr)"/>
+<rect x="24.0" y="902.0" width="204.0" height="160.0" rx="6" fill="#1a3a2a" stroke="#22c55e" stroke-width="1.5"/>
+<text x="126.0" y="918.0" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#4ade80" font-family="Arial" font-weight="700">🌱 GROWTH</text>
+<text x="34.0" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="8.5" fill="#4ade80" font-family="Arial">• stock_picker.py</text>
+<text x="34.0" y="952.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">→ 推薦結果 JSON</text>
+<text x="34.0" y="972.0" text-anchor="middle" dominant-baseline="middle" font-size="8.5" fill="#4ade80" font-family="Arial">• analyze_recommended_</text>
+<text x="34.0" y="984.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">→ 分析 → Telegram</text>
+<text x="34.0" y="1004.0" text-anchor="middle" dominant-baseline="middle" font-size="8.5" fill="#4ade80" font-family="Arial">• record_recommendatio</text>
+<text x="34.0" y="1016.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">→ 寫入日誌</text>
+<text x="34.0" y="1036.0" text-anchor="middle" dominant-baseline="middle" font-size="8.5" fill="#4ade80" font-family="Arial">• evaluate_recommendat</text>
+<text x="34.0" y="1048.0" text-anchor="middle" dominant-baseline="middle" font-size="7.5" fill="#64748b" font-family="Arial">→ 30天績效評估</text>
+<path d="M226,1052 C254,1052 254,912 126.0,912" stroke="#4ade80" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="256.0" y="982.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#22c55e" font-family="Arial">⟳30d</text>
+<rect x="24.0" y="1072.0" width="204.0" height="130.0" rx="6" fill="#3a2a1a" stroke="#f97316" stroke-width="1.5"/>
+<text x="126.0" y="1086.0" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#fb923c" font-family="Arial" font-weight="700">🔧 STANDALONE</text>
+<text x="34.0" y="1106.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• forex_report.py</text>
+<text x="34.0" y="1121.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• full_backup.py</text>
+<text x="34.0" y="1136.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• monthly_watchlist_reba</text>
+<text x="34.0" y="1151.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• recalibrate_industry_w</text>
+<text x="34.0" y="1166.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• daily_email_check.py</text>
+<text x="34.0" y="1181.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• check_github_issues.py</text>
+<text x="34.0" y="1196.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• weekday_us_stock_news_</text>
+<text x="34.0" y="1211.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fb923c" font-family="Arial">• download_tw_holidays.p</text>
+<rect x="252.0" y="902.0" width="134.0" height="114.0" rx="4" fill="#2a2a3a" stroke="#64748b" stroke-width="1.5"/>
+<text x="319.0" y="915.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#94a3b8" font-family="Arial" font-weight="700">📦市場</text>
+<text x="262.0" y="926.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">TWSE_MI_INDEX/*.csv</text>
+<text x="262.0" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">TDCC_OD_1-5/*.csv</text>
+<text x="262.0" y="954.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">TDCC_Prev/</text>
+<text x="262.0" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">Margin/*.json</text>
+<text x="262.0" y="982.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">FinMind_Inst/*.json</text>
+<text x="262.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-family="Arial">StockIndustry.json</text>
+<rect x="398.0" y="902.0" width="134.0" height="100.0" rx="4" fill="#1a2a3a" stroke="#0ea5e9" stroke-width="1.5"/>
+<text x="465.0" y="915.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#38bdf8" font-family="Arial" font-weight="700">📋名單</text>
+<text x="408.0" y="926.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#38bdf8" font-family="Arial">StockList.csv</text>
+<text x="408.0" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#38bdf8" font-family="Arial">WatchList.csv</text>
+<text x="408.0" y="954.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#38bdf8" font-family="Arial">inst_full_history.json</text>
+<text x="408.0" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#38bdf8" font-family="Arial">indicators_history.csv</text>
+<text x="408.0" y="982.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#38bdf8" font-family="Arial">backtest_results.csv</text>
+<rect x="746.0" y="902.0" width="134.0" height="100.0" rx="4" fill="#2a1a3a" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="813.0" y="915.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#a78bfa" font-family="Arial" font-weight="700">🏭產業</text>
+<text x="756.0" y="926.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a78bfa" font-family="Arial">industry_signals.json</text>
+<text x="756.0" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a78bfa" font-family="Arial">industry_flow_*.txt</text>
+<text x="756.0" y="954.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a78bfa" font-family="Arial">WhaleReport_*.txt</text>
+<text x="756.0" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a78bfa" font-family="Arial">indicators_*.csv</text>
+<text x="756.0" y="982.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a78bfa" font-family="Arial">WhaleReport/*.txt</text>
+<rect x="892.0" y="902.0" width="134.0" height="86.0" rx="4" fill="#3a3a1a" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="959.0" y="915.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#fbbf24" font-family="Arial" font-weight="700">📝報告</text>
+<text x="902.0" y="926.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fbbf24" font-family="Arial">stock_picker_recommend.jso</text>
+<text x="902.0" y="940.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fbbf24" font-family="Arial">recommendations_log.jsonl</text>
+<text x="902.0" y="954.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fbbf24" font-family="Arial">supply_chain_alerts.json</text>
+<text x="902.0" y="968.0" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#fbbf24" font-family="Arial">reports/whale.txt</text>
+<rect x="0.0" y="1460.0" width="1800.0" height="40.0" rx="0" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+<text x="900.0" y="1482.0" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b" font-family="Arial">Hermes Cron  ×  Scripts  ×  Data Files  ×  自循環成長機制    |    17 Cron Jobs  •  31 Scripts  •  20+ Data Stores</text>
+</svg>
+</div>
+<div class="footer">Hermes Agent 小秘書  •  17 Cron Jobs  •  31 Scripts  •  20+ Data Stores</div>
+</body>
+</html>

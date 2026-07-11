@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-07-11T14:56:32.190745",
+  "platforms": {
+    "telegram": [
+      {
+        "id": "8760030469",
+        "name": "Fay Yu",
+        "type": "dm",
+        "thread_id": null
+      },
+      {
+        "id": "-1003971704141",
+        "name": "會議室",
+        "type": "group",
+        "thread_id": null
+      },
+      {
+        "id": "8098495225",
+        "name": "HsinKae Lin",
+        "type": "dm",
+        "thread_id": null
+      }
+    ],
+    "discord": [],
+    "whatsapp": [],
+    "whatsapp_cloud": [],
+    "slack": [],
+    "signal": [],
+    "mattermost": [],
+    "matrix": [],
+    "homeassistant": [],
+    "email": [],
+    "sms": [],
+    "dingtalk": [],
+    "msgraph_webhook": [],
+    "feishu": [],
+    "wecom": [],
+    "wecom_callback": [],
+    "weixin": [],
+    "bluebubbles": [],
+    "qqbot": [],
+    "yuanbao": [],
+    "relay": [],
+    "google_chat": [],
+    "irc": [],
+    "line": [],
+    "ntfy": [],
+    "photon": [],
+    "raft": [],
+    "simplex": [],
+    "teams": []
+  }
+}

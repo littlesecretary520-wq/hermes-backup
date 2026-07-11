@@ -1,0 +1,79 @@
+# Tokens & secrets
+.env
+profiles/*/config.yaml
+profiles/fayprofile/.env
+
+# State & logs
+*.log
+state.db
+*.db-wal
+*.db-shm
+*.lock
+hermes.db
+kanban.db
+response_store.db
+verification_evidence.db
+gateway.lock
+gateway.pid
+gateway_state.json
+processes.json
+
+# Caches
+__pycache__/
+*.pyc
+*.pyo
+cache/
+bootstrap-cache/
+models_dev_cache.json
+provider_models_cache.json
+ollama_cloud_models_cache.json
+context_length_cache.yaml
+kanban_poll_seen.json
+
+# Backups
+*.zip
+*.bak*
+cron/jobs.json.bak*
+cron/output/
+state-snapshots/
+
+# Venvs
+venv/
+.venv/
+scripts/.venv/
+
+# Misc
+.hermes_history
+.scratch_tip_shown
+.update_check
+.update_exit_code
+.sessions/
+sessions/
+kanban/
+migration/
+lsp/
+bin/
+backtest/
+audio_cache/
+pairing/
+profiles/*/auth.json
+
+# Auth files (contain Bot Tokens, API keys)
+profiles/*/auth.json
+profiles/fayprofile/auth.json
+profiles/fayprofile/
+
+# GitHub tokens and secrets
+scripts/_gh_token.txt
+scripts/save_gh_token.py
+
+# State and runtime files
+profiles/*/state.db*
+profiles/*/*.db
+profiles/*/audio_cache/
+profiles/*/logs/
+profiles/*/sessions/
+profiles/*/.skills_prompt_snapshot.json
+profiles/*/gateway_state.json
+profiles/*/ticker_heartbeat
+profiles/*/ticker_last_success

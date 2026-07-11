@@ -1,0 +1,14 @@
+{
+  "47720": {
+    "state": "open",
+    "comments": 0,
+    "title": "[Enhancement] Add user notification hook when fallback model is activated",
+    "html_url": "https://github.com/NousResearch/hermes-agent/issues/47720"
+  },
+  "49137": {
+    "state": "open",
+    "comments": 1,
+    "title": "rich_messages: true - streaming preview shows table but final sendMessage falls back to bullet list",
+    "html_url": "https://github.com/NousResearch/hermes-agent/issues/49137"
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "analyze_financial.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "analyze_recommended_stocks.py": {
+    "doc": "個股深度分析報告產生器。\n\n使用場景：\n  - 由 09:00 cron job (台股推薦個股深度分析) 執行\n  - 讀取 /tmp/stock_picker_result.json（由 08:30 盤前 job 透過 run_0830_premarket_pipeline.py 產生）\n  - 對每檔入選股票進行深度分析\n  - 直接發送 Telegram 訊息到 chat_id 8098495225\n\n分析維度：\n  1. 法人資金流向（CSV 逐筆，解讀外资/投信/自營商方向）\n  2. TDCC 持股結構（主力/散戶比、董監事持股）\n  3. Composite 快取（inst_streak、inst_agree 等）\n  4. 技術面黃金交叉細節\n  5. IC 權重解讀（來自 backtest_engine_v2 IC 分析結果）\n\n限制：\n  - TPEx API 偶爾 hang，法人資料以 TWSE CSV 為主\n  - 若股票不在 indicators_history（32檔名單），composite 相關維度顯示「無IC資料」\n\n相關檔案：\n  - 輸入：/tm",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "assemble_1700_report.py": {
+    "doc": "台股 17:00 分析管線 — 報告組裝腳本\n\n使用場景：17:00 pipeline 最後一步（step 10），\n         讀取所有分析腳本的產出（CSV + 報告檔），\n         組裝成一份結構化 Telegram 報告並直接印出（stdout）。\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    vol_stable_alert.csv         → HERMES_DIR（VOL_STABLE_CSV）\n    TWSE_LimitUp_Pattern.csv     → STOCK_DIR\n    TWSE_LimitUp_Pattern_Report.txt → STOCK_DIR\n    limit_up_aftermath_report.txt → HERMES_DIR\n    analyze_financial_report.txt → SYNC_DIR（FIN_RPT）\n    indicators_history.csv        → BACKTEST_DIR\n  輸出：\n    assemble_1700_s",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "backtest_engine.py": {
+    "doc": "Phase 2 第二步：回測引擎\n\n功能：\n1. 計算各指標維度的日 IC（資訊係數）— 指標值與未來 N 日報酬的相關性\n2. 滾動視窗 IC 統計（訓練期 80 天）\n3. 策略回測：Top/Bottom 30% composite score 為買/賣訊號，持有 5/10/20 日結算\n4. 與現有技術指標（MA_CROSS/MACD/KD/RSI/BB）績效對比\n\n產出：\n- backtest/bt_ic_report.txt：各維度 IC 統計\n- backtest/bt_strategy_report.txt：策略績效 vs 技術指標\n\n依賴：Python 標準 library（csv / json / os / statistics）",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "backtest_engine_v2.py": {
+    "doc": "Phase 2 第二步（v2）：改進版回測引擎\n\n改進內容：\n1. inst_agree 反向進composite（擁擠效應：方向一致→看反向）\n2. 支援 composite 反向模式：n×(-1) 和 1-n 兩種\n3. 產業分組：計算各產業IC差異，支援月底動態權重校準\n4. Walk-forward 滾動驗證（訓練80天 / 測試20天）\n\n產出：\n- backtest/bt_ic_report_v2.txt\n- backtest/bt_walkforward_report.txt\n- backtest/bt_industry_weights.json\n\n依賴：Python 標準 library",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "backtest_indicators.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "backup_helper.py": {
+    "doc": "備份助手（backup_helper.py）。\n\n每週自動執行一次本地備份：\n1. 檢查當週是否已做過備份，是則跳過\n2. 刪除 30 天前的舊備份 zip\n3. 將 Hermes 設定檔（.json、.env）、skills 目錄壓縮成 zip\n4. 寫入 backup_history.log 記錄\n\n備份目的地：~/Documents/",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "batch_add_holiday_guard.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "bot_gold_scrape.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "bot_gold_scrape2.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "bot_gold_scrape3.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "bot_gold_scrape4.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "bot_gold_scrape5.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "build_indicator_history.py": {
+    "doc": "build_indicator_history.py\n\n建立歷史指標資料庫（CSV 版）。\n\n用途：\n    - 將個股股價、TDCC 持股分布、法人買賣超等資料整合成單一 CSV。\n    - 產出用於回測的歷史指標，包含 10 個維度 + 複合分數。\n\n輸出：\n    ~/Documents/StockInfos/backtest/indicators_history.csv\n\n資料維度：\n    date, code, industry,\n    foreign_5d, inv_5d, dealer_5d,\n    inst_streak, inst_agree,\n    ratio, director_chg_pct,\n    ret_20d, ind_ret_20d, ret_vs_ind,\n    composite\n\n限制：\n    - TDCC 每週五更新，非週五日期繼承上週資料。\n    - history JSON 股價最早從 2025-02-03 開始，2024 年的 ret_20d 為 None。\n    - inst_history 日期：20240701 ~",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "build_industry_signals.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "calc_indicators.py": {
+    "doc": "calc_indicators.py\n\n計算個股技術指標並輸出訊號評估結果。\n\n用途：\n    - 根據個股歷史價格資料，計算 MA、MACD、KD、RSI、布林通道等指標。\n    - 依據各股票的策略參數，判斷當前是否觸發進場/出場訊號。\n\n支援策略：\n    MA_CROSS   - 快速均線與慢速均線黃金交叉/死亡交叉\n    MACD       - MACD 柱狀圖由負轉正/由正轉負\n    KD         - K、D 超賣( <20)/超買( >80) 區域\n    RSI        - RSI 穿越 30/70 門檻\n    BB         - 價格跌破布林下軌/突破布林上軌\n\n輸出格式（以 | 分隔）：\n    code|name|收盤價|漲跌|訊號|報酬率|勝率|交易次數\n\n用法：\n    python calc_indicators.py",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "check_encoding.py": {
+    "doc": "check_encoding.py\n\n檢查 TWSE CSV 檔案的編碼格式（cp950 / big5 / ms950），確保中文內容正確解讀。\n\n用途：\n    - 下載 TWSE 個股日成交資訊後，用來驗證編碼是否正確。\n    - 嘗試以 cp950、big5、ms950 三種常見中文編碼解讀原始 bytes。\n\n用法：\n    python check_encoding.py",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "check_github_issues.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "compose_final_report.py": {
+    "doc": "台股晨報最終整合者（純 Python，無需 AI）。\n\n使用場景：\n  - 讀取所有分析腳本的固定檔名產出（Markdown 格式）\n  - 若某檔案不存在，該區塊顯示「（本區塊無資料）」\n  - 輸出為 Markdown 格式，供 Telegram 發送\n\n輸入檔（固定檔名）：\n  HERMES/reports/whale.txt              — 大戶動向（twse_whale_analysis.py）\n  HERMES/limit_up_aftermath_report.txt  — 漲停後續（limit_up_aftermath.py）\n  HERMES/analyze_financial_report.txt   — 財報摘要（analyze_financial.py）\n  STOCK/IndustryFlow/industry_flow_*.txt — 產業資金流向（industry_flow_analysis.py）\n  STOCK/supply_chain_summary.txt        — 上下游供應鏈（supply_chain_scanner.py",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "compute_daily_composite.py": {
+    "doc": "Phase 3 每日增量：計算今日 composite 分數並 append 到 indicators_history.csv\n\n使用場景：\n  - 每日 17:00 管線（step 9）\n  - 依賴 step 1（下載 TDCC + TWSE 三大法人）+ step 2（TWSE 寫入 history JSON）\n  - 讀取 inst_full_history.json，取今日及最新 TDCC，計算十維度指標 + composite\n  - 結果 append 到 indicators_history.csv\n\n限制/注意事項：\n  - TDCC 每週五更新，非週五時 tdcc_data 繼承上週五的資料\n  - inst_full_history.json 需要先由每日 inst 下載更新（本-hermes crontab已有）\n  - indicators_history.csv 不重新計算歷史，只追加今日\n  - director_chg_pct 不在 inst_history 中，該維度以 None 填入\n\n相關檔案：\n  - 輸入：inst_full_history.j",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "create_stock_picker_cron.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "daily_email_check.py": {
+    "doc": "每日郵件檢查腳本。\n\n使用場景：每天早上 09:00 自動檢查 Gmail 未讀信件，\n如有重要信件（security、GitHub、TWSE、相關通知）則發送 Telegram 摘要給帥哥。\n\n限制/注意事項：\n- 只主動通知「需要處理的信件」，純行銷/公關郵件不通知\n- 使用 himalaya CLI，format=plain 輸出\n- 安靜模式下（無未讀）不發送任何訊息\n\n相關檔案：\n- 輸入：Gmail INBOX（透過 himalaya）\n- 輸出：Telegram 通知（如有重要郵件）\n- Cron job_id：bc849760c4af",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "daily_scan_analyze.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": [
+      "bc559f796369"
+    ]
+  },
+  "daily_scan_compose.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "daily_scan_news.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "download_institutional.py": {
+    "doc": "download_institutional.py — FinMind 三大法人日頻資料下載\n\n使用場景：\n  每日 20:00~21:00 執行（盤後 21:00 FinMind 更新完成）\n  資料寫入 ~/Documents/StockInfos/Institutional/\n  作為 industry_flow_analysis.py / twse_whale_analysis.py 的 primary source\n\n資料來源：\n  FinMind TaiwanStockInstitutionalInvestorsBuySell\n  法人類型對應：\n    Foreign_Investor     → 外資（含陸資）\n    Investment_Trust     → 投信\n    Dealer_self         → 自營商（自己）\n    Dealer_Hedging      → 自營商（避險）\n    Foreign_Dealer_Self → 外資自行\n\n限制/注意事項：\n  - FinMind 一次最多查 90 天，超出 400\n  - 4xx 不重試，直",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "download_margin.py": {
+    "doc": "download_margin.py — 融資融券資料下載（FinMind TaiwanStockMarginPurchaseShortSale）\n\n使用場景：\n  - 08:00 晨報管線（run_0800_pipeline.py Phase 1 step 1）\n  - 資料寫入 ~/Documents/StockInfos/Margin/\n  - 由 twse_whale_analysis.py 讀取（load_margin 函式），參與大戶動向分析\n\n更新頻率：\n  - 每日 08:00 執行一次（盤前），抓到最近有實值交易日（約近7日內）\n  - 盤後（17:00）FinMind 也會更新，但 17:00 pipeline 目前不重跑此腳本\n  - 若 FINMIND_TOKEN 未設定則跳过，不中斷管線\n\n資料格式：\n  { date: \"YYYY-MM-DD\", stocks: { code: { MarginPurchaseTodayBalance, ShortSaleTodayBalance, ... } }, summary: {...} }\n\n限制/注意事項：\n  ",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "download_tw_holidays.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "download_twse_tdcc.py": {
+    "doc": "download_twse_tdcc.py — TWSE 日線 + TDCC 持股分級下載\n\n使用場景：\n  - 17:00 pipeline Phase 1 第一步（step 1）\n  - 下載 TWSE 個股日線（TWSE_MI_INDEX）和 TDCC 持股分級（TDCC_OD_1-5）\n  - 寫入 ~/Documents/StockInfos/\n\n更新頻率：\n  - 每日 17:00（TWSE 日線每日更新）\n  - TDCC 持股分級每週五更新一次（非每日）\n\n資料來源：\n  TWSE 日線：https://www.twse.com.tw/rwd/zh/after Trading/MAOETFL\n  TDCC 持股：https://www.tdcc.com.tw/siPlatform/si2.html\n\n限制/注意事項：\n  - TWSE 回傳 cp950（Big5），需以二進制讀取再 decode\n  - TDCC 有雙 BOM（\\ufeff\\ufeff），需 encoding=\"utf-8-sig\"\n  - 刪除 N 天前的舊檔（預設 365 天）\n\n輸入/輸出路徑（使",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "enhanced_backtest.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "eur_morning_report.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "evaluate_recommendations.py": {
+    "doc": "評估30天前推薦績效（自我成長機制第三步）。\n\n使用場景：\n  - 每天 21:00 自動執行\n  - 讀取 recommendations_log.jsonl，找出 30 天前未評估的推薦\n  - 抓 FinMind 最新股價，計算報酬率\n  - 績效不如預期（報酬率 < 0% 或落後大盤）時，檢討並記錄原因\n\n績效基準：\n  - 報酬率 > 0%：合格\n  - 報酬率 > 5%：良好\n  - 報酬率 > 10%：優秀\n  - 報酬率 < 0% 或落後同期大盤（0050）5% 以上：需檢討\n\n實践：\n  - 每次推薦根據其訊號類型（MA_CROSS/MACD/KD/RSI/BB）有不同的預期報酬區間\n  - 檢討時參考：當時 composite 分數、進場理由是否仍然成立\n\n相關檔案：\n  - 輸入：recommendations_log.jsonl\n  - 輸出：~/Documents/StockInfos/evaluation_report.txt（供晨報參考，compose_final_report.py 整合進晨報 Section 0）\n  - 觸發：每天 21:00 cro",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "export_arcana_story.py": {
+    "doc": "把阿爾克納完整故事輸出成 Word 檔",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "fallback_monitor.py": {
+    "doc": "Rate-limit fallback 監控腳本（in-memory cooldown + 自動化修復）\n+ LINE 訊息回收（5分鐘後自動撤銷已發送的 LINE 訊息）\n\n使用場景：\n  1. Hermes 觸發 fallback（MiniMax → kimi）→ 發送 Telegram 通知\n  2. Primary 恢復 → 發送恢復通知\n  3. ERROR 等級事件 → 分類通知，並視類型嘗試自動化修復\n  4. LINE 訊息發送成功 → 寫入 pending_recalls.json，5分鐘後自動回收\n\n限制/注意事項：\n- 只監控 agent.log，不監控 gateway.log\n- 使用 poll 模式，每 10 秒檢查一次\n- 同一 ERROR 只通知一次（in-memory 去重，程序重啟則冷啟動）\n- Context overflow 錯誤會自動啟動對話壓縮（auto_compact）\n- LINE recall 由 threading.Timer 延時觸發，程序重啟後未觸發的計時器會失效（可接受）\n\n相關檔案：\n- 輸入：~/.hermes/logs/ag",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "fix_stockindustry_6023.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "forex_history.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "forex_morning.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "forex_report.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": [
+      "3950efb62407"
+    ]
+  },
+  "forex_save.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": [
+      "3950efb62407"
+    ]
+  },
+  "forex_telegram_report.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "forex_telegram_send.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "full_backup.py": {
+    "doc": "Hermes 完整系統備份腳本。\n\n使用場景：每週日晚上 22:00 自動執行，\n將所有 Hermes 設定、腳本、profile、cron jobs、Windows 排程\n打包成單一 zip 檔，並自動生成「還原說明文件」。\n\n限制/注意事項：\n- 只在 Windows 環境執行（使用 schtasks、PowerShell）\n- 備份檔案儲存於 ~/Documents/HermesFullBackup/YYYY-MM-DD/\n- 自動清理 90 天前的舊備份\n- 密碼、token 等機密資訊不寫入 zip（含 RESTORE.md）\n\n相關檔案：\n- 輸出：~/Documents/HermisFullBackup/YYYY-MM-DD.zip\n- 輸出：~/Documents/HermesFullBackup/YYYY-MM-DD/HERMES_RESTORE.md\n- Cron job_id：585e25f97055（weekly_backup_script）",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "get_news.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "gold_forex_morning.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "industry_flow_analysis.py": {
+    "doc": "台股產業資金流向分析腳本（整合版）。\n\n整合了 build_industry_signals.py 的時間序列邏輯，一次產出三份：\n  1. industry_flow_{DATE}.txt       — 人類可讀晨報（compose_final_report.py 讀取）\n  2. industry_signals_daily.json    — 每日快照（與 Phase 2 回測共用 schema）\n  3. industry_signals_timeseries.json — 近 N 日滾動時間序列（Phase 2 回測專用）\n\n使用場景：\n  - 17:00 pipeline step（整合進既有的 10 步管線）\n  - 或獨立 cron job：每週一至五 17:00\n\n輸入：\n  - TWSE_3INSTI.YYYYMMDD.csv（上市三大法人）\n  - TPEX_3INSTI.YYYYMMDD.json（上櫃三大法人）\n  - StockIndustry.json（股票→產業對照）\n  - inst_full_history.json（法人歷史快取，用於時間序列 r",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "is_settlement_day.py": {
+    "doc": "is_settlement_day.py\n\n判斷指定日期是否為台指期結算日。\n\n用途：\n    - 台指期結算日為每月第三個週三，13:30 收盤後結算。\n    - 被 cron 排程用於「結算日提醒」前置判斷。\n\n結算日規則：\n    每月第三個週三為結算日。\n    若當天是國定假日，依期交所公告順延至次一交易日（簡化版：順延到下個工作日）。\n\n輸出格式（JSON，便於 shell 串接）：\n    {\n        \"is_settlement_day\": true|false,\n        \"next_settlement_date\": \"YYYY-MM-DD\",\n        \"days_until\": N,\n        \"holiday_push\": false|true,\n        \"note\": \"...\"\n    }\n\nCLI 用法：\n    python is_settlement_day.py --json              # 預設今天\n    python is_settlement_day.py --date 2026-06-17",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "is_tw_holiday.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "limit_up_aftermath.py": {
+    "doc": "漲停後續走勢評估腳本\n\n使用場景：每週一至五 17:05 自動執行\n  1. 找出當日或近期發生連續漲停3天以上 + 成交量異常稀少 + 股權集中的股票\n  2. 評估這些股票漲停後的後續走勢（是否拉高出貨、是否洗盤後反轉）\n  3. 產出訊號報告發送到 Telegram\n  增強版：整合新聞、三大法人、持股變化、EPS 等完整資訊\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    TWSE_LimitUp_Pattern.csv → STOCK_DIR（由 twse_limitup_pattern.py 產出）\n    TDCC_OD_1-5.*.csv      → STOCK_DIR（持股分級）\n    TWSE_MI_INDEX.*.csv    → STOCK_DIR（個股日線）\n    TWSE_3INSTI.*.csv     → STOCK_DIR（三大法人日交易）\n  輸出：\n    limit_up_aftermath_report.txt → SYNC_DIR（HERMES_DIR）",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "list_jobs_table.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "lsp_win32_patch.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "monthly_watchlist_rebalance.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "morning_report.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": [
+      "e319b0e57898"
+    ]
+  },
+  "nzd_morning_report.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "parse_50lan_order.py": {
+    "doc": "111期末同樂會飲料訂單 → Excel",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "recalibrate_industry_weights.py": {
+    "doc": "月底（每月最後一個交易日）重新跑回測 + 更新產業權重。\n\n使用場景：\n  - 每月最後一個交易日收盤後自動執行\n  - 依賴：indicators_history.csv（由每日 step 9 累積）\n  - 先執行 build_indicator_history.py（全量重建）再跑 backtest_engine_v2.py\n\n限制/注意事項：\n  - 需要完整一個月的 indicators_history.csv 資料才能有意義的 IC 統計\n  - Walk-forward 訓練期 80 天足以涵蓋多個市場狀態\n\n相關檔案：\n  - 輸出：bt_industry_weights.json（產業動態權重）\n  - Cron：每月最後一個交易日 17:30 執行",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "record_recommendations.py": {
+    "doc": "記錄每日推薦個股（自我成長機制第一步）。\n\n使用場景：\n  - 每天 08:30 盤前推薦腳本完成後自動執行\n  - 讀取當日掃描結果，擷取推荐個股並寫入推薦記錄檔\n  - 記錄：股票代號、名稱、參考價、推薦條件、訊號強度、Composite分數\n\n輸出：\n  - ~/Documents/StockInfos/recommendations_log.jsonl（一行一筆記錄）\n  - 每筆記錄含 unique_id（供30天後追蹤）\n\n相關檔案：\n  - 輸入：indicators_history.csv、StockList.csv\n  - 輸入：FinMind TaiwanStockPrice（當日參考價）\n  - 輸出：recommendations_log.jsonl\n  - 30天後：evaluate_recommendations.py 讀取此檔\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    indicators_history.csv → BACKTEST_DIR（INDICATORS_CSV，Composite 分數）\n    StockL",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "redownload_twse.py": {
+    "doc": "redownload_twse.py\n\n下載 TWSE 每日收盤行情（MI_INDEX）CSV 檔，並轉換編碼為 UTF-8 with BOM。\n\n用途：\n    - 以 curl 下載 TWSE 個股日成交資訊（cp950 編碼）。\n    - 將內容解讀後以 UTF-8 BOM 編碼寫出，方便 Excel 開啟。\n\n輸出：\n    - CSV 檔寫入 C:/Users/Claw/Documents/StockInfos/TWSE_MI_INDEX.YYYYMMDD.csv",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "regime_aware_backtest.py": {
+    "doc": "regime_aware_backtest.py v3（含產業方向感知）\n\n使用場景：\n  Phase 2 回測引擎，讀取歷史資料進行三層過濾系統回測。\n  三種模式對比：BASELINE / FILTER_ONLY / INDUSTRY_AWARE。\n  手動執行，無 cron。\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    三大法人買賣超日报/*.csv → STOCK_DIR（法人日交易）\n    backtest/history/*.json → BACKTEST_DIR（個股日線）\n    industry_signals_timeseries.json → BACKTEST_DIR（產業方向，由 industry_flow_analysis.py 產出）\n  輸出：\n    回測結果寫入 stdout（無固定檔案）\n\n三層過濾系統：\n  Level 1: 大盤方向 (TWII MA20 vs MA60)\n  Level 2: 個股法人信心分數\n  Level 3: 產業方向 (該檔所屬產業的法人 aggregate)",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "run_0800_pipeline.py": {
+    "doc": "台股 08:00 晨報完整分析管線。\n\n使用場景：每週一至五 08:00 自動執行，\n將原本分散在 4 個 cron jobs 的任務整合為一個管線，依序執行。\n\n執行順序：\n  Phase 1 — 下載\n   1. download_margin.py         融資融券（FinMind）\n   2. daily_scan_news.py         Google News + Yahoo RSS 雙來源\n\n  Phase 2 — 分析\n   3. daily_scan_analyze.py        技術面掃描（MA/MACD/KD/RSI/BB 訊號）\n   4. twse_whale_analysis.py        大戶動向分析\n   5. limit_up_aftermath.py        漲停後續評估\n   6. analyze_financial.py          StockList 財報分析（FinMind API）\n\n  Phase 3 — 組裝輸出\n   7. daily_scan_compose.py        組合晨報並寫入 ",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "run_0830_premarket_pipeline.py": {
+    "doc": "台股 08:30 盤前資訊管線。\n\n使用場景：每週一至五 08:30 自動執行，\n查匯率/加權指數/美股資料，組好交給 LLM 產生報告，\n然後同時發送到 LINE + Telegram。\n\n限制/注意事項：\n- 開頭自檢是否為國定假日，是則直接結束不走管線\n- timeout：各子腳本 120s，資料蒐集合計 180s\n\n相關檔案：\n- 輸出：/tmp/premarket_for_llm.txt（由 _paths.PREMARKET_FOR_LLM 定義，供後續 LLM job 讀取）\n- Cron job_id：獨立排程，08:30，deliver=origin,line:...",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "run_1700_analysis_pipeline.py": {
+    "doc": "台股 17:00 完整分析管線（no_agent 模式）。\n\n使用場景：每週一至五 17:00 自動執行，Cron job_id：6a4947cc5223\n\nPIPELINE（8 步，vol_stable_scan.py 已啟用）：\n  Phase 1（前置下載，任一步失敗即停止）\n   1. download_twse_tdcc.py      下載 TDCC + TWSE 日線\n   2. twse_to_history.py         個股日線寫入 history/\n   3. download_institutional.py   FinMind 三大法人（盤後 21:00 更新）\n\n  Phase 2（分析，任一步失敗仍繼續）\n   4. twse_whale_analysis.py      大戶動向分析\n   5. twse_limitup_pattern.py     漲停埋伏策略\n   6. limit_up_aftermath.py       漲停後續評估\n   7. vol_stable_scan.py          低價潛力股掃描\n   8. ass",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "run_daily_twse_analysis.py": {
+    "doc": "台股每日完整分析流程\n直接呼叫各 Python 腳本，保留未來擴充空間。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "save_gh_token.py": {
+    "doc": "將 GitHub Personal Access Token 寫入 Hermes .env 檔。\n\n用途：手動執行以更新儲存的 GH_TOKEN，避免脫落。\n會移除舊的 GH_/GITHUB_/ghp_ 開頭行，再寫入新 Token。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "send_forex_telegram.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "send_line.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "send_morning_report.py": {
+    "doc": "台股晨報轉發者（no_agent 模式）。\n\n使用場景：\n  - 純轉發 compose_final_report.py 產出的報告\n  - 讀取 reports/daily_report.txt，直接發送到 Telegram\n  - 發送到帥哥的 Telegram（ID: 8098495225）\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    final_report_YYYYMMDD.txt → REPORTS_DIR（由 compose_final_report.py 產出）\n  輸出：\n    直接發送至 Telegram，不寫入檔案",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "send_report_email.py": {
+    "doc": "手動寄送產業獲利分析報告電子郵件。\n\n讀取 HTML 報告檔案，以 SMTP/TLS 寄送至指定信箱（yuanta.com）。\n同時附上純文字摘要與 HTML 全文。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "send_telegram.py": {
+    "doc": "手動推送台股大戶動向報告到 Telegram。\n\n內建大戶動向表格訊息，呼叫 Telegram Bot API 發送。\n可用於測試訊息格式或手動觸發通知。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "send_whale_telegram.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "stock_news_fetcher.py": {
+    "doc": "股票新聞資料抓取模組。\n\n使用場景：\n  - 輸入股票代碼列表（TW: 2330 / US: NVDA）\n  - 抓取近 N 天新聞（預設 3 天，含今天往前推）\n  - 併合最新股價（Yahoo Finance）\n  - 回傳 JSON 字串（caller 直接印出或 parse）\n\n限制/注意事項：\n  - 新聞靠 bx-search skill（由上層 AI Agent 呼叫）\n  - 本模組只定義乾淨的 JSON schema，不實際執行網路請求\n  - 日期以「今天往前推 N 天」過濾，不依賴文章發布日\n\n相關檔案：\n  - 輸入：股票代碼列表（list of str）\n  - 輸出：JSON 字串（見下方 schema）\n  - 依賴：bx-search skill、yahoo-finance-stock skill\n  - Caller：stock_news_formatter.py、weekday_stock_news_scan 等 prompt\n\nJSON Output Schema（stock_news_fetcher 輸出）:\n{\n  \"fetch_date\": ",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "stock_news_formatter.py": {
+    "doc": "股票新聞格式化模組。\n\n使用場景：\n  - 輸入：stock_news_fetcher.py 輸出的 JSON 字串（乾淨結構化資料）\n  - 輸出：可直接貼給用戶的格式化 Telegram 字串\n  - 職責：只負責呈現邏輯，不問去哪裡拿資料\n\n限制/注意事項：\n  - 只做呈現，任何過濾/抓取邏輯都不在這裡\n  - 格式化時依據 market 欄位區分 TW/US 格式\n  - 無新聞時顯示「近 N 天無重大新聞」而非空白\n\n相關檔案：\n  - 輸入：stock_news_fetcher.py 的 JSON 輸出\n  - 輸出：Telegram Markdown 格式化字串\n  - Caller：weekday_stock_news_scan、weekday_us_stock_news_scan 等 AI prompt\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：無（被 import 作為工具函式庫）\n  輸出：stdout（作為函式庫，無直接檔案輸出）\n\nFormatter 介面定義（每個方法即是一種輸出格式）：\n  format_tw_news(stoc",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "stock_picker.py": {
+    "doc": "台股全市場選股評分器：六道關卡統一 Top 5（不分長短線）。\n\n使用場景：\n- 每週一至五 08:30 盤前管線自動執行（由 run_0830_premarket_pipeline.py 呼叫）\n- 用戶說「幫我選股」「找短線進場」「長線佈局」時\n\n限制 / 注意事項：\n- TWSE MI INDEX CSV：stock data 從 line ~59452 開始，代號 6 位需 .lstrip(\"0\") 還原\n- TWSE MI INDEX 只含今日，法人需靠 TWSE_3INSTI.*.csv（每日）湊 5 日\n- TPEx 法人：從 三大法人買賣超日報/TPEX_3INSTI.*.json 讀\n- TDCC CSV：雙 BOM（\\ufeff\\ufeff），需 encoding=\"utf-8-sig\"\n- ETF 過濾：排除 009/008/007 開頭 + 名稱含 ETF/ETN/DR/權證\n- StockMarketInfo.csv 只有 49 檔，應廢除——真正全體在 TWSE MI INDEX\n\n相關檔案：\n- TWSE 收盤：TWSE_MI_INDEX.*.csv（St",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "supply_chain_scanner.py": {
+    "doc": "上下游供應鏈動態掃描器（進階版）。\n\n使用場景：\n  - run_0800_pipeline.py Step 10（取代基本版 supply_chain_summary.py）\n  - 主動抓 FinMind 月營收，對下游重點客戶做趨勢分析\n  - 無法取得時 fallback 回 supply_chain_data.json（基本版）\n\n邏輯：\n  1. 嘗試抓 FinMind TaiwanStockMonthRevenue（近3個月 vs 去年同期）\n  2. 若抓到下游客戶月營收，呈現趨勢變化\n  3. 若抓不到，回退到基本版靜態資料\n\n相關檔案：\n  - 輸入：supply_chain_data.json（基本資料）、FinMind API\n  - 輸出：supply_chain_summary.txt（Markdown，供整合者讀取）\n  - Fallback：supply_chain_data.json\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    supply_chain_data.json → STOCK_DIR（基本上下游關係）\n  ",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "supply_chain_summary.py": {
+    "doc": "上下游供應鏈摘要。\n\n使用場景：\n  - run_0800_pipeline.py Step 10\n  - 讀取 StockList 各檔上下游資料，格式化為晨報用摘要\n\n輸出：\n  - stdout：格式化 Markdown 字串，嵌入晨報第三區塊（個股分析）頂部\n  - 無符合資料時輸出空字串，不影響報告版面\n\n相關檔案：\n  - 輸入：~/Documents/StockInfos/supply_chain_data.json\n  - 輸入：~/Documents/StockInfos/StockList.csv（股票代號白名單）\n  - 輸出：stdout（直接嵌入 daily_scan_compose.py）\n\n輸入/輸出路徑（使用 config 常數，不硬編碼）：\n  輸入：\n    supply_chain_data.json → STOCK_DIR（基本上下游關係）\n    StockList.csv         → STOCK_DIR（白名單過濾）\n  輸出：\n    stdout → 直接傳給 daily_scan_compose.py（無磁碟檔案）",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": []
+  },
+  "tdcc_threshold_scan.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "test_telegram_newline.py": {
+    "doc": "測試 Telegram HTML parse mode 的 blockquote 與換行行為。\n\n用途：手動執行以驗證 HTML 格式訊息（含 blockquote 標籤）\n在 Telegram 中的呈現效果，確認版面是否符合預期。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_eps_screener.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_limitup_pattern.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_tdcc_with_guard.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_to_history.py": {
+    "doc": "twse_to_history.py\n\n將 TWSE 每日收盤行情 CSV 轉換並寫入個股歷史股價 JSON 檔。\n\n用途：\n    - 每日 17:00 下載 TWSE 檔後，將新交易日資料寫入 history。\n    - 自動處理所有股票（已存在 + 新掛牌）。\n    - 只補當日缺少的日期，不重寫整份 history。\n    - 適用於 cron no_agent 模式。\n\n輸出：\n    - 歷史股價 JSON 檔：~/Documents/StockInfos/backtest/history/{code}.json\n\n用法：\n    uv run python twse_to_history.py          # 增量更新\n    uv run python twse_to_history.py --full    # 重新掃描並寫入所有股票（少用）\n\n依賴：\n    - TWSE CSV 來源：~/Documents/StockInfos/TWSE_MI_INDEX.*.csv\n    - 標準 library：csv, os, json, re, sys",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_value_screener.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "twse_whale_analysis.py": {
+    "doc": "台股大戶與散戶資金流向分析 v4：結合 TDCC 持股分級 + TWSE 個股價格 + 法人 + 複合指標，\n輸出買進訊號、賣出警訊、主力偏愛名單、董監事持股，以及新一代複合指標。\n\n使用場景：\n- 排程 08:00 weekday_whale_morning（job_id: f329965c9e28）\n- 排程 17:00 weekday_whale_evening（job_id: 0bc406b47e81）\n- 用戶說「大戶買了什麼」「主力散戶比」「籌碼集中」「董監事持股」時\n- Phase 1 指標工程：建立複合指標池供 Phase 2 回測使用\n\n邏輯：\n- TDCC 每週更新一次（資料日期落後），所以用「持股結構」而非「日變化」\n- 分級1/分級17 比值高 → 主力相對散戶持股多（機構青睞）\n- 找出分級1/分級17比值高 且 當日價格有明显涨跌的股票\n- TWSE 資料日為「昨日」（分析當日早上 08:00，資料尚未收盤）\n- inst_full_history：每日法人買賣超（foreign/inv/dealer_net）→ 計算連續淨買超日數、方向一致性\n- hist",
+    "has_use": true,
+    "has_path": true,
+    "job_ids": [
+      "f329965c9e28",
+      "0bc406b47e81"
+    ]
+  },
+  "us_stock_close.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "utils.py": {
+    "doc": "utils.py — 通用工具函式庫\n\n提供所有 scripts 共用的工具函式，設計原則：\n  - 外部介面簡單（取答案），內部複雜（備援邏輯封裝在這裡）\n  - 失敗自動切換後備，不讓呼叫方感知\n  - 無 API key 也能用（以免費方案為主）\n\n使用場景：\n  from utils import web_search, fetch_rss, http_get, get_today_str\n\n相關檔案：\n  - config.py  — 路徑、Token 集中處（本檔依賴於此）",
+    "has_use": true,
+    "has_path": false,
+    "job_ids": []
+  },
+  "vol_stable_scan.py": {
+    "doc": "",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  },
+  "watchlist_backtest.py": {
+    "doc": "股票 WatchList 回測腳本（watchlist_backtest.py）。\n\n針對预设的 5 檔股票（華碩、上緯、十銓、和泰車、創見），\n以 MA、KD、RSI、MACD、BB 五種策略進行回測，\n挑選每檔總報酬%最高的策略，輸出更新後的 WatchList.csv。",
+    "has_use": false,
+    "has_path": false,
+    "job_ids": []
+  }
+}
