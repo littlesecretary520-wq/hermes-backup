@@ -77,3 +77,4 @@ profiles/*/.skills_prompt_snapshot.json
 profiles/*/gateway_state.json
 profiles/*/ticker_heartbeat
 profiles/*/ticker_last_success
+scripts/

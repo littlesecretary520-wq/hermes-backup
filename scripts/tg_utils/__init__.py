@@ -1,1 +1,0 @@
-# Telegram sender utility module
